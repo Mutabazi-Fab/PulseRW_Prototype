@@ -1,0 +1,86 @@
+/* CSS animations for the first aid illustrations (SVG). */
+/* Animated parts rotate/scale around their own box (static SVG transforms are untouched). */
+.fa-svg .fa-pulse,
+.fa-svg .fa-tap,
+.fa-svg .fa-roll,
+.fa-svg .fa-spin {
+  transform-box: fill-box;
+}
+
+/* 110 pushes per minute ≈ 0.545 s each */
+@keyframes fa-push {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+.fa-push { animation: fa-push 0.545s ease-in-out infinite; }
+.fa-push-slow { animation: fa-push 1.6s ease-in-out infinite; }
+
+@keyframes fa-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.18); opacity: 0.6; }
+}
+.fa-pulse { transform-origin: center; animation: fa-pulse 1.2s ease-in-out infinite; }
+
+@keyframes fa-blink {
+  50% { opacity: 0.2; }
+}
+.fa-blink { animation: fa-blink 0.9s steps(2) infinite; }
+
+@keyframes fa-drop {
+  0% { transform: translateY(-6px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(24px); opacity: 0; }
+}
+.fa-drop { animation: fa-drop 1.1s linear infinite; }
+.fa-d2 { animation-delay: 0.35s; }
+.fa-d3 { animation-delay: 0.7s; }
+
+@keyframes fa-tap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg); }
+}
+.fa-tap { transform-origin: right bottom; animation: fa-tap 0.7s ease-in-out infinite; }
+
+@keyframes fa-roll {
+  0%, 25% { transform: rotate(0deg); }
+  70%, 100% { transform: rotate(-70deg); }
+}
+.fa-roll { transform-origin: center bottom; animation: fa-roll 2.6s ease-in-out infinite alternate; }
+
+@keyframes fa-rise {
+  0% { transform: translateY(4px); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateY(-16px); opacity: 0; }
+}
+.fa-rise { animation: fa-rise 1.6s ease-out infinite; }
+
+@keyframes fa-thrust {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-8px, -6px); }
+}
+.fa-thrust { animation: fa-thrust 0.9s ease-in-out infinite; }
+
+@keyframes fa-slide {
+  0% { transform: translateY(-14px); opacity: 0; }
+  35%, 75% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+.fa-slide { animation: fa-slide 2.4s ease-in-out infinite; }
+
+@keyframes fa-spin {
+  to { transform: rotate(360deg); }
+}
+.fa-spin { transform-origin: 50% 100%; animation: fa-spin 3s linear infinite; }
+
+@keyframes fa-wave {
+  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  50% { transform: translateY(-4px); opacity: 1; }
+}
+.fa-wave { animation: fa-wave 1.8s ease-in-out infinite; }
+
+/* CPR beat dot */
+@keyframes fa-beat {
+  from { transform: scale(1.3); }
+  to { transform: scale(0.85); }
+}
+.fa-beat { animation: fa-beat 0.45s ease-out forwards; }

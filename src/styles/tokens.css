@@ -1,0 +1,85 @@
+/* =====================================================================
+   PulseRW colour tokens, copied from "PulseRW Color Palette.md".
+   Change a colour here and the whole app follows.
+
+   Two themes:
+   - field    (default): patient app, crew tablet, crash device
+   - dispatch (dark):    dispatch dashboard (set with data-theme="dispatch")
+
+   Tailwind class names for these tokens are listed in src/index.css
+   (e.g. bg-panel, text-ink, text-muted, border-line, bg-accent-fill).
+   ===================================================================== */
+
+:root,
+[data-theme='field'] {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --line: #d8dee7;
+  --ink: #0f1a2a;
+  --muted: #5b6778;
+  --hover: #eaf0f6;
+  --track: #e3e8ef;
+  --accent: #2b6cd4;
+  --accent-strong: #174ea6;
+  --accent-soft: #e3edfb;
+  --sos: #c62828;
+  --sos-strong: #a31f1f;
+  --sos-soft: #fbe4e4;
+
+  /* Ambulance status: text / background */
+  --status-available: #1e7b3c;      --status-available-bg: #e1f3e6;
+  --status-dispatched: #1b5fc2;     --status-dispatched-bg: #e2ecfa;
+  --status-onscene: #a84f08;        --status-onscene-bg: #fcebdc;
+  --status-transporting: #0d6d78;   --status-transporting-bg: #d9f0f2;
+  --status-hospital: #6a3fa3;       --status-hospital-bg: #eee6f8;
+  --status-cleaning: #73562a;       --status-cleaning-bg: #f2ebdf;
+  --status-offline: #4a5361;        --status-offline-bg: #e4e8ee;
+
+  /* Incident priority */
+  --priority-high: #b3261e;         --priority-high-bg: #fbe3e1;
+  --priority-medium: #8a6000;       --priority-medium-bg: #f8efcf;
+  --priority-low: #466783;          --priority-low-bg: #e3ebf3;
+
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Derived: primary button. Light = accent-strong fill, white label. */
+  --accent-fill: var(--accent-strong);
+  --accent-fill-hover: var(--accent);
+  --on-accent: #ffffff;
+}
+
+[data-theme='dispatch'] {
+  --bg: #0b111a;
+  --panel: #121a26;
+  --line: #223044;
+  --ink: #e8eef6;
+  --muted: #93a0b2;
+  --hover: #182233;
+  --track: #1c2738;
+  --accent: #5b9bf5;
+  --accent-strong: #9cc3ff;
+  --accent-soft: rgba(91, 155, 245, 0.16);
+  --sos: #ff6b63;
+  --sos-strong: #ff8a84;
+  --sos-soft: rgba(255, 107, 99, 0.16);
+
+  --status-available: #5fd38a;      --status-available-bg: rgba(95, 211, 138, 0.16);
+  --status-dispatched: #6aa7ff;     --status-dispatched-bg: rgba(106, 167, 255, 0.16);
+  --status-onscene: #ffa65c;        --status-onscene-bg: rgba(255, 166, 92, 0.16);
+  --status-transporting: #4fd1dc;   --status-transporting-bg: rgba(79, 209, 220, 0.16);
+  --status-hospital: #b794f6;       --status-hospital-bg: rgba(183, 148, 246, 0.16);
+  --status-cleaning: #d4b27a;       --status-cleaning-bg: rgba(212, 178, 122, 0.16);
+  --status-offline: #9aa5b5;        --status-offline-bg: rgba(154, 165, 181, 0.16);
+
+  --priority-high: #ff6b63;         --priority-high-bg: rgba(255, 107, 99, 0.16);
+  --priority-medium: #f2c94c;       --priority-medium-bg: rgba(242, 201, 76, 0.16);
+  --priority-low: #8fb1d1;          --priority-low-bg: rgba(143, 177, 209, 0.16);
+
+  /* Derived: primary button. Dark = accent fill, dark label. */
+  --accent-fill: var(--accent);
+  --accent-fill-hover: var(--accent-strong);
+  --on-accent: #0b111a;
+
+  color-scheme: dark;
+}

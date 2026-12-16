@@ -1,0 +1,134 @@
+/* Map marker styles. Colours from the PulseRW palette (light theme: the map is always light). */
+.pm-icon {
+  background: transparent;
+  border: 0;
+}
+
+/* Ambulance: coloured pill with the ambulance number */
+.pm-amb {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 2px 7px 2px 5px;
+  border-radius: 999px;
+  background: var(--c);
+  border: 2px solid #fff;
+  color: #fff;
+  /* Inter, not mono: the slashed zero of Plex Mono looks crossed out at 11px. */
+  font: 700 11px/16px "Inter Variable", "Inter", system-ui, sans-serif;
+  box-shadow: 0 2px 6px rgb(15 26 42 / 0.35);
+}
+.pm-amb.unknown {
+  background: #e4e8ee;
+  color: #4a5361;
+  border: 2px dashed #4a5361;
+}
+.pm-amb.selected {
+  box-shadow: 0 0 0 3px #0f1a2a, 0 2px 6px rgb(15 26 42 / 0.35);
+}
+
+/* Incident (SOS): pulsing dot coloured by priority */
+.pm-inc {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 3px;
+  border-radius: 50%;
+  background: #c62828;
+  color: #c62828;
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+.pm-inc.medium { background: #8a6000; color: #8a6000; }
+.pm-inc.low { background: #466783; color: #466783; }
+.pm-inc::after,
+.pm-crash::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  animation: pm-ping 1.6s ease-out infinite;
+}
+@keyframes pm-ping {
+  from { transform: scale(0.6); opacity: 0.9; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+/* Crash-device alert: distinct diamond with "!" */
+.pm-crash {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin: 4px;
+  display: grid;
+  place-items: center;
+  background: #c62828;
+  color: #c62828;
+  border: 3px solid #fde047;
+  border-radius: 5px;
+  transform: rotate(45deg);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.4);
+}
+.pm-crash span {
+  transform: rotate(-45deg);
+  color: #fff;
+  font: 900 14px/1 "Inter Variable", "Inter", system-ui, sans-serif;
+}
+.pm-inc.selected,
+.pm-crash.selected {
+  outline: 3px solid #0f1a2a;
+  outline-offset: 2px;
+}
+
+/* Hospital */
+.pm-hosp {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #fff;
+  color: #174ea6;
+  border: 2px solid #174ea6;
+  font: 800 13px/1 "Inter Variable", "Inter", system-ui, sans-serif;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}
+.pm-hosp.hl {
+  background: #174ea6;
+  color: #fff;
+}
+
+/* The patient's own position */
+.pm-me {
+  width: 14px;
+  height: 14px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #174ea6;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgb(31 86 236 / 0.25);
+}
+.pm-me.big {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  background: #c62828;
+  box-shadow: 0 0 0 8px rgb(220 38 38 / 0.2);
+}
+
+/* A family member coming to help (emergency contact) */
+.pm-contact {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #1e7b3c;
+  border: 3px solid #1e7b3c;
+  font: 700 11px/1 "Inter Variable", "Inter", system-ui, sans-serif;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+}

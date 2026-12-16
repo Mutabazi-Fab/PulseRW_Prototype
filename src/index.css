@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@import './styles/tokens.css';
+
+/* =====================================================================
+   Tailwind class names for the colour tokens in styles/tokens.css.
+   Example: bg-panel, text-ink, text-muted, border-line, bg-accent-fill,
+   text-on-accent, bg-sos, bg-st-available-bg, text-pr-high.
+   Red (sos) is ONLY for SOS and critical alerts.
+   ===================================================================== */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-hover: var(--hover);
+  --color-track: var(--track);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-fill-hover: var(--accent-fill-hover);
+  --color-on-accent: var(--on-accent);
+
+  --color-sos: var(--sos);
+  --color-sos-strong: var(--sos-strong);
+  --color-sos-soft: var(--sos-soft);
+
+  /* Short names: ok = green "all good", warn = amber warnings */
+  --color-ok: var(--status-available);
+  --color-ok-soft: var(--status-available-bg);
+  --color-warn: var(--priority-medium);
+  --color-warn-soft: var(--priority-medium-bg);
+
+  /* Ambulance status (chips only) */
+  --color-st-available: var(--status-available);
+  --color-st-available-bg: var(--status-available-bg);
+  --color-st-dispatched: var(--status-dispatched);
+  --color-st-dispatched-bg: var(--status-dispatched-bg);
+  --color-st-onscene: var(--status-onscene);
+  --color-st-onscene-bg: var(--status-onscene-bg);
+  --color-st-transporting: var(--status-transporting);
+  --color-st-transporting-bg: var(--status-transporting-bg);
+  --color-st-hospital: var(--status-hospital);
+  --color-st-hospital-bg: var(--status-hospital-bg);
+  --color-st-cleaning: var(--status-cleaning);
+  --color-st-cleaning-bg: var(--status-cleaning-bg);
+  --color-st-offline: var(--status-offline);
+  --color-st-offline-bg: var(--status-offline-bg);
+
+  /* Incident priority (dispatch queue) */
+  --color-pr-high: var(--priority-high);
+  --color-pr-high-bg: var(--priority-high-bg);
+  --color-pr-medium: var(--priority-medium);
+  --color-pr-medium-bg: var(--priority-medium-bg);
+  --color-pr-low: var(--priority-low);
+  --color-pr-low-bg: var(--priority-low-bg);
+}
+
+/* IBM Plex Mono, uppercase: ambulance IDs, request codes, ETAs, times. */
+@utility code {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+.leaflet-container {
+  font: inherit;
+}
+
+/* ---------- Shared animations ---------- */
+@keyframes sos-ring {
+  from { transform: scale(1); opacity: 0.5; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+.sos-ring { animation: sos-ring 1.8s ease-out infinite; }
+.sos-ring.delay { animation-delay: 0.9s; }
+
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+.blink { animation: blink 1s steps(2) infinite; }
+
+@keyframes slide-up {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.slide-up { animation: slide-up 0.25s ease-out; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.shake { animation: shake 0.25s linear infinite; }
+
+/* Phone screens: scroll without a visible desktop scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Smaller map credit line so it does not cover small maps. */
+.leaflet-container .leaflet-control-attribution {
+  font-size: 10px;
+}
